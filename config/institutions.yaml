@@ -1,0 +1,115 @@
+# Institution lookup table for BIS speeches (§2.2).
+#
+# Resolution order per speech:
+#   1. Match `speaker` (case-insensitive, exact) against `speakers` lists.
+#   2. If no speaker match, scan `title` and `subtitle` for any `title_patterns`
+#      substring (case-insensitive). First institution that matches wins.
+#   3. Otherwise institution_normalized = None (filtered out by default).
+#
+# This is intentionally simple — the brief calls for a hand-curated table over
+# brittle regex parsing.
+
+institutions:
+  federal_reserve:
+    display_name: "Federal Reserve"
+    title_patterns:
+      - "federal reserve"
+      - "frb"
+      - "fed of"
+      - "federal reserve bank of"
+      - "federal reserve board"
+      - "board of governors"
+    speakers:
+      # Board of Governors chairs / vice-chairs / governors (post-2022)
+      - "Jerome H Powell"
+      - "Jerome Powell"
+      - "Lael Brainard"
+      - "Philip N Jefferson"
+      - "Michael S Barr"
+      - "Christopher J Waller"
+      - "Michelle W Bowman"
+      - "Adriana D Kugler"
+      - "Lisa D Cook"
+      # Regional bank presidents (12 districts)
+      - "John C Williams"
+      - "Susan M Collins"
+      - "Patrick T Harker"
+      - "Thomas I Barkin"
+      - "Raphael W Bostic"
+      - "Loretta J Mester"
+      - "Beth M Hammack"
+      - "Austan D Goolsbee"
+      - "Neel T Kashkari"
+      - "Alberto G Musalem"
+      - "James Bullard"
+      - "Mary C Daly"
+      - "Jeffrey R Schmid"
+      - "Esther L George"
+      - "Lorie K Logan"
+
+  european_central_bank:
+    display_name: "European Central Bank"
+    title_patterns:
+      - "european central bank"
+      - "ecb"
+    speakers:
+      - "Christine Lagarde"
+      - "Luis de Guindos"
+      - "Isabel Schnabel"
+      - "Philip R Lane"
+      - "Frank Elderson"
+      - "Piero Cipollone"
+      - "Fabio Panetta"
+
+  bank_of_england:
+    display_name: "Bank of England"
+    title_patterns:
+      - "bank of england"
+      - "boe"
+    speakers:
+      - "Andrew Bailey"
+      - "Andrew G Haldane"
+      - "Ben Broadbent"
+      - "Jon Cunliffe"
+      - "Sam Woods"
+      - "Dave Ramsden"
+      - "Sarah Breeden"
+      - "Megan Greene"
+      - "Catherine L Mann"
+      - "Swati Dhingra"
+      - "Huw Pill"
+      - "Clare Lombardelli"
+
+  bank_of_japan:
+    display_name: "Bank of Japan"
+    title_patterns:
+      - "bank of japan"
+      - "boj"
+    speakers:
+      - "Haruhiko Kuroda"
+      - "Kazuo Ueda"
+      - "Shinichi Uchida"
+      - "Ryozo Himino"
+      - "Masayoshi Amamiya"
+      - "Masazumi Wakatabe"
+      - "Hajime Takata"
+      - "Naoki Tamura"
+      - "Junko Nakagawa"
+      - "Toyoaki Nakamura"
+      - "Asahi Noguchi"
+      - "Seiji Adachi"
+      - "Hitoshi Suzuki"
+
+  bank_of_canada:
+    display_name: "Bank of Canada"
+    title_patterns:
+      - "bank of canada"
+      - "boc"
+    speakers:
+      - "Tiff Macklem"
+      - "Carolyn Rogers"
+      - "Paul Beaudry"
+      - "Toni Gravelle"
+      - "Sharon Kozicki"
+      - "Nicolas Vincent"
+      - "Rhys R Mendes"

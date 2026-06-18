@@ -1,0 +1,81 @@
+sources:
+  nber:
+    # NBER publishes column-normalized TSVs under this directory; one paper appears
+    # in multiple files joined by the `paper` key. We keep only the `w`-prefixed
+    # active working-papers series (h = historical, t = technical, f = chapters).
+    metadata_url: "https://data.nber.org/nber_paper_chapter_metadata/tsv/"
+    files:
+      - "abs.tsv"      # paper, abstract
+      - "title.tsv"    # paper, title
+      - "auths.tsv"    # paper, name (one row per author)
+      - "date.tsv"     # paper, issue_date
+      - "jel.tsv"      # paper, jel (one row per code)
+    paper_url_template: "https://www.nber.org/papers/{paper_id}"
+  bis:
+    # BIS provides per-year zips (`speeches_<year>.zip`) and a full archive.
+    # Per-year is faster and easier; we pull only years in range. Each zip
+    # contains a single CSV: url,title,description,date,text,author.
+    download_page_url: "https://www.bis.org/cbspeeches/download.htm"
+    archive_url: "https://www.bis.org/speeches/speeches.zip"
+    yearly_url_template: "https://www.bis.org/speeches/speeches_{year}.zip"
+    years: [2022, 2023, 2024, 2025]
+    institution_allowlist:
+      - federal_reserve
+      - european_central_bank
+      - bank_of_england
+      - bank_of_japan
+      - bank_of_canada
+    drop_unresolved_institutions: true
+
+filters:
+  date_range:
+    start: "2022-01-01"
+    end: null
+  min_text_length: 100
+
+preprocessing:
+  text_cleaning: true
+  strip_footnote_markers: true
+  normalize_whitespace: true
+
+classification:
+  model: "claude-sonnet-4-6"
+  max_retries: 2
+  temperature: 0.0
+  prompt_caching: true
+  concurrency: 8
+  baseline:
+    prompt_version: "v1.0.0"
+  dspy:
+    optimizer: "MIPROv2"
+    training_set_size: 100
+    program_save_path: "data/dspy_compiled_program.json"
+
+cache:
+  enabled: true
+  directory: "data/cache"
+
+splits:
+  nber:
+    train: 0.6
+    dev: 0.2
+    test: 0.2
+  random_seed: 42
+
+evaluation:
+  consistency_sample_size: 100
+  consistency_runs: 3
+  random_seed: 42
+
+cost_controls:
+  soft_cap_usd: 250
+  hard_cap_usd: 300
+  per_run_estimate_required: true
+
+# Pricing (USD per 1M tokens) — claude-sonnet-4-6, used for cost accounting
+pricing:
+  claude-sonnet-4-6:
+    input: 3.00
+    output: 15.00
+    cache_write: 3.75
+    cache_read: 0.30

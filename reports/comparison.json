@@ -1,0 +1,409 @@
+{
+  "generated_at": "2026-05-08T04:04:13.181999+00:00",
+  "model": "claude-sonnet-4-6",
+  "taxonomy_version": "v1.0.0",
+  "cumulative_spend_usd": 153.6876,
+  "leak_check": {
+    "n_train": 1561,
+    "n_dev": 520,
+    "n_test": 520,
+    "test_train_overlap": 0,
+    "test_dev_overlap": 0,
+    "verdict": "test split is held out"
+  },
+  "topic_accuracy_nber_test": {
+    "baseline": {
+      "n_evaluated": 520,
+      "accuracy_at_1": 0.5769230769230769,
+      "accuracy_at_3": 0.8153846153846154,
+      "per_topic": [
+        {
+          "topic": "ai_automation",
+          "n_jel": 6,
+          "n_pred": 16,
+          "tp": 4,
+          "fp": 12,
+          "fn": 2,
+          "precision": 0.25,
+          "recall": 0.6666666666666666
+        },
+        {
+          "topic": "climate_economics",
+          "n_jel": 41,
+          "n_pred": 35,
+          "tp": 28,
+          "fp": 7,
+          "fn": 13,
+          "precision": 0.8,
+          "recall": 0.6829268292682927
+        },
+        {
+          "topic": "digital_economy",
+          "n_jel": 15,
+          "n_pred": 7,
+          "tp": 6,
+          "fp": 1,
+          "fn": 9,
+          "precision": 0.8571428571428571,
+          "recall": 0.4
+        },
+        {
+          "topic": "financial_stability",
+          "n_jel": 29,
+          "n_pred": 20,
+          "tp": 14,
+          "fp": 6,
+          "fn": 15,
+          "precision": 0.7,
+          "recall": 0.4827586206896552
+        },
+        {
+          "topic": "fiscal_policy",
+          "n_jel": 47,
+          "n_pred": 45,
+          "tp": 31,
+          "fp": 14,
+          "fn": 16,
+          "precision": 0.6888888888888889,
+          "recall": 0.6595744680851063
+        },
+        {
+          "topic": "growth_productivity",
+          "n_jel": 63,
+          "n_pred": 44,
+          "tp": 30,
+          "fp": 14,
+          "fn": 33,
+          "precision": 0.6818181818181818,
+          "recall": 0.47619047619047616
+        },
+        {
+          "topic": "inequality",
+          "n_jel": 17,
+          "n_pred": 61,
+          "tp": 6,
+          "fp": 55,
+          "fn": 11,
+          "precision": 0.09836065573770492,
+          "recall": 0.35294117647058826
+        },
+        {
+          "topic": "labor_markets",
+          "n_jel": 212,
+          "n_pred": 118,
+          "tp": 114,
+          "fp": 4,
+          "fn": 98,
+          "precision": 0.9661016949152542,
+          "recall": 0.5377358490566038
+        },
+        {
+          "topic": "monetary_policy",
+          "n_jel": 51,
+          "n_pred": 39,
+          "tp": 35,
+          "fp": 4,
+          "fn": 16,
+          "precision": 0.8974358974358975,
+          "recall": 0.6862745098039216
+        },
+        {
+          "topic": "other",
+          "n_jel": 0,
+          "n_pred": 100,
+          "tp": 0,
+          "fp": 100,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null
+        },
+        {
+          "topic": "trade",
+          "n_jel": 39,
+          "n_pred": 35,
+          "tp": 32,
+          "fp": 3,
+          "fn": 7,
+          "precision": 0.9142857142857143,
+          "recall": 0.8205128205128205
+        }
+      ]
+    },
+    "dspy": {
+      "n_evaluated": 520,
+      "accuracy_at_1": 0.6269230769230769,
+      "accuracy_at_3": 0.8826923076923077,
+      "per_topic": [
+        {
+          "topic": "ai_automation",
+          "n_jel": 6,
+          "n_pred": 11,
+          "tp": 4,
+          "fp": 7,
+          "fn": 2,
+          "precision": 0.36363636363636365,
+          "recall": 0.6666666666666666
+        },
+        {
+          "topic": "climate_economics",
+          "n_jel": 41,
+          "n_pred": 44,
+          "tp": 37,
+          "fp": 7,
+          "fn": 4,
+          "precision": 0.8409090909090909,
+          "recall": 0.9024390243902439
+        },
+        {
+          "topic": "digital_economy",
+          "n_jel": 15,
+          "n_pred": 11,
+          "tp": 8,
+          "fp": 3,
+          "fn": 7,
+          "precision": 0.7272727272727273,
+          "recall": 0.5333333333333333
+        },
+        {
+          "topic": "financial_stability",
+          "n_jel": 29,
+          "n_pred": 33,
+          "tp": 18,
+          "fp": 15,
+          "fn": 11,
+          "precision": 0.5454545454545454,
+          "recall": 0.6206896551724138
+        },
+        {
+          "topic": "fiscal_policy",
+          "n_jel": 47,
+          "n_pred": 47,
+          "tp": 32,
+          "fp": 15,
+          "fn": 15,
+          "precision": 0.6808510638297872,
+          "recall": 0.6808510638297872
+        },
+        {
+          "topic": "growth_productivity",
+          "n_jel": 63,
+          "n_pred": 41,
+          "tp": 28,
+          "fp": 13,
+          "fn": 35,
+          "precision": 0.6829268292682927,
+          "recall": 0.4444444444444444
+        },
+        {
+          "topic": "inequality",
+          "n_jel": 17,
+          "n_pred": 57,
+          "tp": 4,
+          "fp": 53,
+          "fn": 13,
+          "precision": 0.07017543859649122,
+          "recall": 0.23529411764705882
+        },
+        {
+          "topic": "labor_markets",
+          "n_jel": 212,
+          "n_pred": 131,
+          "tp": 128,
+          "fp": 3,
+          "fn": 84,
+          "precision": 0.9770992366412213,
+          "recall": 0.6037735849056604
+        },
+        {
+          "topic": "monetary_policy",
+          "n_jel": 51,
+          "n_pred": 38,
+          "tp": 34,
+          "fp": 4,
+          "fn": 17,
+          "precision": 0.8947368421052632,
+          "recall": 0.6666666666666666
+        },
+        {
+          "topic": "other",
+          "n_jel": 0,
+          "n_pred": 70,
+          "tp": 0,
+          "fp": 70,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null
+        },
+        {
+          "topic": "trade",
+          "n_jel": 39,
+          "n_pred": 37,
+          "tp": 33,
+          "fp": 4,
+          "fn": 6,
+          "precision": 0.8918918918918919,
+          "recall": 0.8461538461538461
+        }
+      ]
+    },
+    "framing_note": "Accuracy measured against author-assigned JEL codes (unambiguous-only rule). JEL labels are a partial, noisy proxy \u2014 not ground truth."
+  },
+  "inter_engine_agreement": {
+    "nber": {
+      "topic_agreement": {
+        "n_compared": 5563,
+        "agreement_rate": 0.8473845047636167
+      },
+      "ai_relevance_correlation": {
+        "n_compared": 5563,
+        "pearson_r": 0.9826610200125366
+      },
+      "ai_framing_agreement": {
+        "n_compared": 276,
+        "agreement_rate": 0.7898550724637681
+      }
+    },
+    "bis": {
+      "topic_agreement": {
+        "n_compared": 1105,
+        "agreement_rate": 0.9276018099547512
+      },
+      "ai_relevance_correlation": {
+        "n_compared": 1105,
+        "pearson_r": 0.9703175740934924
+      },
+      "ai_framing_agreement": {
+        "n_compared": 33,
+        "agreement_rate": 0.8181818181818182
+      }
+    }
+  },
+  "consistency": {
+    "baseline": {
+      "engine": "baseline",
+      "by_source": {
+        "nber": {
+          "n_runs": 3,
+          "topic_stability": {
+            "runs": 3,
+            "field": "primary_topic",
+            "n_docs": 100,
+            "stability_rate": 0.91
+          },
+          "ai_score_stability": {
+            "runs": 3,
+            "field": "ai_relevance_score",
+            "n_docs": 100,
+            "mean_within_doc_std": 0.0006599663291074459
+          }
+        },
+        "bis": {
+          "n_runs": 3,
+          "topic_stability": {
+            "runs": 3,
+            "field": "primary_topic",
+            "n_docs": 100,
+            "stability_rate": 0.96
+          },
+          "ai_score_stability": {
+            "runs": 3,
+            "field": "ai_relevance_score",
+            "n_docs": 100,
+            "mean_within_doc_std": 0.0022156012477178525
+          }
+        }
+      }
+    },
+    "dspy": {
+      "engine": "dspy",
+      "by_source": {
+        "nber": {
+          "n_runs": 3,
+          "topic_stability": {
+            "runs": 3,
+            "field": "primary_topic",
+            "n_docs": 100,
+            "stability_rate": 0.93
+          },
+          "ai_score_stability": {
+            "runs": 3,
+            "field": "ai_relevance_score",
+            "n_docs": 100,
+            "mean_within_doc_std": 0.0016212687984551125
+          }
+        },
+        "bis": {
+          "n_runs": 3,
+          "topic_stability": {
+            "runs": 3,
+            "field": "primary_topic",
+            "n_docs": 100,
+            "stability_rate": 0.93
+          },
+          "ai_score_stability": {
+            "runs": 3,
+            "field": "ai_relevance_score",
+            "n_docs": 100,
+            "mean_within_doc_std": 0.003210057368867178
+          }
+        }
+      }
+    }
+  },
+  "efficiency": {
+    "baseline": {
+      "nber": {
+        "n": 5563,
+        "avg_input_tokens": 239.58565522200252,
+        "avg_output_tokens": 234.88657199352866,
+        "avg_cache_read_tokens": 2172.0,
+        "avg_total_tokens": 2646.5173467553477,
+        "avg_latency_ms": 5403.619270177962,
+        "avg_cost_usd": 0.00489382474384325,
+        "total_cost_usd": 27.22434705,
+        "parse_failures": 0
+      },
+      "bis": {
+        "n": 1105,
+        "avg_input_tokens": 4209.795475113122,
+        "avg_output_tokens": 245.5158371040724,
+        "avg_cache_read_tokens": 2175.931221719457,
+        "avg_total_tokens": 6639.984615384616,
+        "avg_latency_ms": 6440.14479638009,
+        "avg_cost_usd": 0.016997686153846153,
+        "total_cost_usd": 18.7824432,
+        "parse_failures": 0
+      }
+    },
+    "dspy": {
+      "nber": {
+        "n": 5563,
+        "avg_input_tokens": 1483.0133021750853,
+        "avg_output_tokens": 258.11648391155853,
+        "avg_cache_read_tokens": 0.0,
+        "avg_total_tokens": 1741.13212295524,
+        "avg_latency_ms": 5251.076757145425,
+        "avg_cost_usd": 0.008320779214735253,
+        "total_cost_usd": 46.28849477157221,
+        "parse_failures": 0
+      },
+      "bis": {
+        "n": 1105,
+        "avg_input_tokens": 5399.724886877828,
+        "avg_output_tokens": 317.5945701357466,
+        "avg_cache_read_tokens": 0.0,
+        "avg_total_tokens": 5717.319457013575,
+        "avg_latency_ms": 6913.248868778281,
+        "avg_cost_usd": 0.020963093212669686,
+        "total_cost_usd": 23.164218,
+        "parse_failures": 0
+      }
+    }
+  },
+  "honest_reporting_notes": [
+    "Topic accuracy is measured against JEL codes \u2014 a partial, noisy proxy, not ground truth.",
+    "Inter-engine agreement is not a measure of correctness; both engines can be wrong together.",
+    "LLM APIs at temperature=0 are not bit-reproducible across time.",
+    "topic_confidence is self-reported by the LLM and known to be poorly calibrated."
+  ]
+}

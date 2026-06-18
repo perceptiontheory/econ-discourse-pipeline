@@ -1,0 +1,55 @@
+[project]
+name = "econ-discourse-pipeline"
+version = "0.1.0"
+description = "DSPy vs hand-crafted prompt comparison on NBER abstracts and BIS central-bank speeches"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=0.45.0",
+    "dspy>=2.5.0",
+    "optuna>=3.0.0",  # required by dspy.teleprompt.MIPROv2 trial phase
+    "polars>=1.20.0",
+    "pyarrow>=18.0.0",
+    "pandas>=2.2.0",
+    "httpx>=0.28.0",
+    "pyyaml>=6.0.2",
+    "pydantic>=2.10.0",
+    "typer>=0.15.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.2",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "scikit-learn>=1.5.0",
+    "tenacity>=9.0.0",
+    "python-dotenv>=1.0.1",
+    "tqdm>=4.66.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "ipykernel>=6.29.0",
+    "jupyter>=1.1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "W"]
+# E501 line-too-long: handled by our 100-char line-length, not enforced strictly
+# N818 exception-name-suffix: we use descriptive names like CostCapExceeded
+ignore = ["E501", "N818"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

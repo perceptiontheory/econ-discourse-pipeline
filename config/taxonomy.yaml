@@ -1,0 +1,48 @@
+taxonomy_version: "v1.0.0"
+
+topics:
+  monetary_policy:
+    description: "Interest rates, inflation targeting, QE, central bank independence."
+    jel_prefixes: ["E4", "E5"]
+  labor_markets:
+    description: "Employment, wages, labor force participation, skills, job matching."
+    jel_prefixes: ["J"]
+  ai_automation:
+    description: "Artificial intelligence, machine learning, robotics, automation, technology diffusion."
+    jel_prefixes: ["O33"]
+  trade:
+    description: "International trade, tariffs, supply chains, globalization."
+    jel_prefixes: ["F1"]
+  fiscal_policy:
+    description: "Government spending, taxation, public debt, stimulus."
+    jel_prefixes: ["H2", "H3", "H5", "H6"]
+  financial_stability:
+    description: "Banking regulation, systemic risk, financial crises, macroprudential policy."
+    jel_prefixes: ["G01", "G2"]
+  inequality:
+    description: "Income/wealth distribution, poverty, economic mobility, access."
+    jel_prefixes: ["D63", "I3"]
+  climate_economics:
+    description: "Climate change, carbon pricing, green transition, environmental economics."
+    jel_prefixes: ["Q5"]
+  growth_productivity:
+    description: "Economic growth, productivity, R&D, innovation (excluding AI/automation specifically)."
+    jel_prefixes: ["O1", "O31", "O32", "O34", "O4"]
+  digital_economy:
+    description: "Fintech, digital currencies, CBDC, crypto, platform economics."
+    jel_prefixes: ["E42", "G23", "L86"]
+  other:
+    description: "Topics not fitting the above categories."
+    jel_prefixes: []
+
+ai_subtopics:
+  - labor_displacement
+  - productivity_gains
+  - regulation
+  - adoption_barriers
+  - skills_training
+  - competitive_dynamics
+  - measurement_challenges
+  - financial_applications
+  - monetary_policy_impact
+  - general_discussion
